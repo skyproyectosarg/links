@@ -19,7 +19,7 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#4c1d95">
+    <meta name="theme-color" content="#2b5797">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sky3d.com.ar/">
@@ -37,36 +37,11 @@
 
     <style>
         body {
-            background-image: url('images/PurpleHalloween.jpg');
+            background-image: url('images/Pino.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             background-attachment: fixed;
-        }
-
-        .flying-bat {
-            position: fixed;
-            font-size: 24px;
-            color: #a78bfa;
-            pointer-events: none;
-            z-index: 9999;
-            animation: flyBat 1.2s ease-out forwards;
-            text-shadow: 0 0 8px rgba(139, 92, 246, 0.6);
-        }
-
-        @keyframes flyBat {
-            0% {
-                transform: translate(0, 0) scale(0.5) rotate(0deg);
-                opacity: 1;
-            }
-            50% {
-                transform: translate(var(--rand-x), -120px) scale(1.2) rotate(15deg);
-                opacity: 0.9;
-            }
-            100% {
-                transform: translate(calc(var(--rand-x) * 1.5), -250px) scale(0.8) rotate(-15deg);
-                opacity: 0;
-            }
         }
     </style>
 
@@ -102,7 +77,7 @@
 
     <div class="profile-container">
         <img src="logo.png" alt="Sky 3D Logo" class="logo">
-        <h1>Sky 3D <i class="fas fa-ghost" style="color: #a78bfa; font-size: 0.8em; margin-left: 5px;"></i></h1>
+        <h1>Sky 3D</h1>
         <div class="location">
             <i class="fas fa-map-marker-alt"></i> SFVC, Catamarca, Argentina
         </div>
@@ -160,52 +135,5 @@
     </footer>
 
     <script src="script.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const links = document.querySelectorAll('.link-card');
-
-            links.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const targetUrl = link.href;
-                    const targetBlank = link.getAttribute('target');
-
-                    const rect = link.getBoundingClientRect();
-                    const clickX = rect.left + rect.width / 2;
-                    const clickY = rect.top + rect.height / 2;
-
-                    for (let i = 0; i < 5; i++) {
-                        createBat(clickX, clickY);
-                    }
-
-                    setTimeout(() => {
-                        if (targetBlank === '_blank') {
-                            window.open(targetUrl, '_blank');
-                        } else {
-                            window.location.href = targetUrl;
-                        }
-                    }, 400);
-                });
-            });
-
-            function createBat(x, y) {
-                const bat = document.createElement('div');
-                bat.className = 'flying-bat';
-                bat.innerHTML = '<i class="fas fa-bat"></i>';
-                
-                bat.style.left = `${x}px`;
-                bat.style.top = `${y}px`;
-
-                const randomX = (Math.random() - 0.5) * 220;
-                bat.style.setProperty('--rand-x', `${randomX}px`);
-
-                document.body.appendChild(bat);
-
-                setTimeout(() => {
-                    bat.remove();
-                }, 1200);
-            }
-        });
-    </script>
 </body>
 </html>
